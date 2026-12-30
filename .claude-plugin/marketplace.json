@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "widgentic",
+  "description": "Widgets for agents: cards, tables, trees and your own designs, rendered in the conversation.",
+  "owner": {
+    "name": "widgentic",
+    "url": "https://widgentic.dev"
+  },
+  "plugins": [
+    {
+      "name": "widgentic",
+      "source": "./plugins/widgentic"
+    }
+  ]
+}

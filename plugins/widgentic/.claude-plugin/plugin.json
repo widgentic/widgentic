@@ -1,0 +1,17 @@
+{
+  "name": "widgentic",
+  "displayName": "Widgentic",
+  "version": "1.0.0",
+  "description": "Show structured data as cards, tables, trees and widgets you design yourself, right in the conversation.",
+  "author": {
+    "name": "widgentic",
+    "url": "https://widgentic.dev"
+  },
+  "homepage": "https://widgentic.dev",
+  "repository": "https://github.com/widgentic/widgentic",
+  "license": "MIT",
+  "keywords": ["widgets", "mcp-apps", "cards", "tables", "ui"],
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://docs.widgentic.dev",
+  "supportUrl": "https://github.com/widgentic/widgentic/issues"
+}

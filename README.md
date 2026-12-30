@@ -28,6 +28,7 @@ All capabilities are specified under `openspec/specs/` and implemented with zero
 | `widget-store` | `@widgentic/mcp/store` | Per-principal widgets, themes, and shared data schemas: a persistence-agnostic port (`resolvePrincipal`/`widgets`/`themes`/`schemas`), memory + file reference implementations, hashed constant-time keys, structural limits, and request-scoped `composeCatalog`/`composeThemes` — widgets may reference a shared schema by name (`dataSchemaRef`), resolved at composition so one `person` schema serves every person widget — plus one settings record per principal (`settings`/`putSettings`): `defaultThemes` per host mode and the `resourceDomains` its frames may load images from, read once per request with `readPrincipalSettings` and applied by `composeThemes` and `composeResourceDomains` |
 | `widget-designer` | `@widgentic/designer` | Five embeddable designers (factories + opt-in custom elements, zero deps): the **widget** designer (template tree/JSON, full descriptor, styles and hints as tree-or-JSON, dataSchema, theme selection — tokens and shared styles — with a token reference), the standalone **theme** designer (tokens, custom variables, shared styles, named entries, previewing host-supplied widgets), the **schema** designer (shared data-schema entries), the **action** designer and the **settings** designer (default themes per host mode, resource domains) — all with live validation and an optional read-only mode |
 | `designer-webmcp` | `@widgentic/webmcp` (beta) | The mounted designers as **WebMCP** tools (`document.modelContext`): fourteen `widgentic_*` tools a browser-side agent (ChatGPT Desktop's browser, Chrome/Edge in the origin trial) uses to read and edit the drafts the person is looking at, plus the authoring guide and a dry-run definition check so it drafts by the designer's rules — agents edit, people save (a host agent that can operate the page may click Save; the draft is visible first); feature-detected, a reported no-op without an agent-capable browser |
+| `claude-marketplace` | [`plugins/widgentic`](plugins/widgentic) | This repository as a Claude plugin marketplace (`widgentic/widgentic`) with one plugin: the hosted connector and nothing else, signed in through widgentic.dev |
 | `dotnet-host` | `Widgentic.Mcp` (NuGet, beta) | widgentic for **.NET** MCP servers: runs the `@widgentic/mcp/host` bundle (one self-contained module, ECMAScript + `Intl` only) on ClearScript V8 — output byte-identical to the Node server, checked against a shared conformance corpus — and wires it onto the C# MCP SDK with `WithWidgentic(...)`: selectable tools carrying the bundle's tool annotations, the MCP Apps template, preview pages, and `IWidgenticRenderer` so a server's own tools render widgets; default themes through `UseSettings`, CSP `ResourceDomains` plus the settings' section, and per-caller catalogs from an `IWidgenticCatalogSource` composed with the startup entries (`Merge` or `Replace`). Render-only for now |
 
 ## Packages
@@ -180,7 +181,22 @@ runtime's own SQLite, zero dependencies), the authoring surface mounted from
 `@widgentic/mcp/authoring`, single-principal by default with multi-user via
 a trusted auth-proxy header. `docker compose up` and mint a key.
 
-### Register with Claude Code
+### Add to Claude as a plugin
+
+This repository is a Claude plugin marketplace with one plugin, the hosted
+connector: no program, no skill, no key. In claude.ai or the Claude desktop app,
+open **Plugins → Add → Add marketplace** and enter `widgentic/widgentic`. In
+Claude Code:
+
+```text
+/plugin install widgentic --marketplace widgentic/widgentic
+```
+
+Then connect it and sign in at widgentic.dev, or continue without an account
+for the built-in widgets. Details: [Connect a
+host](https://docs.widgentic.dev/get-started/connect-a-host#claude-plugin).
+
+### Register the sample server with Claude Code
 
 ```bash
 claude mcp add widgentic -- npx tsx /path/to/widgentic/examples/mcp-server/main.ts

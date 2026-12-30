@@ -429,6 +429,14 @@ workspace and the sample first, then point at the built DLL):
 
 ## Verification log
 
+- **A Claude plugin marketplace (2026-12-30, change `claude-marketplace`, on `feature/claude-marketplace`; no package release)**: the repository lists one plugin, the hosted connector.
+  - `tools/claude-marketplace.test.ts`, 16 tests: the real files pass, and thirteen broken copies are each refused for the right reason, including a file edited under an unchanged version. A version that does not go up is refused, and Windows line endings are not a change.
+  - `claude plugin validate --strict` (Claude Code 2.1.358) passes on the repository root and on `plugins/widgentic`. Its one directory warning is the missing privacy policy address (`BACKLOG.md`, DIST-1).
+  - In an isolated configuration, `claude plugin install widgentic --marketplace <clone>` adds the marketplace and installs 1.0.0, and the connector reports "Needs authentication" against `mcp.widgentic.dev`.
+  - Uploaded in claude.ai by the owner, on an account that already had the custom connector: the plugin's page shows version 1.0.0, "can send data to mcp.widgentic.dev", and the existing connector as connected. Production held one Claude sign-in before and after, so nothing had to be authorized again.
+  - With the custom connector removed, the owner connected from the plugin's page. claude.ai added a connector named `widgentic` with the brand icon beside the plugin, so two rows are the normal result, not a duplicate. Production recorded the new sign-in, and a widget rendered in a new chat.
+  - Still to do: the same install from GitHub, and the "Add marketplace" dialog once the files are on `main`.
+
 - **Own-origin assets on the sign-in pages (2026-11-20, change `oauth-page-assets`, on `feature/oauth-page-assets`; an mcp patch pending release)**: `pageAssets` lets a host that renders the authorization pages itself load styles, fonts, images and scripts from the pages' own origin. Five tests on the served policy, parsed into directives: with nothing named the header is identical to the one served without the option; each named kind adds `'self'` to its own directive and to no other; inline styles are still admitted only by hash; no `unsafe-inline`, scheme or host source appears with every kind named; framing stays forbidden and the page uncacheable; an unknown kind fails construction.
 
 - **Signing hosts in (2026-11-11, change `mcp-oauth`, on `feature/mcp-oauth`; an mcp minor pending release)**: an MCP host given the bare URL signs in, and the person selects or creates the API key it is bound to. The host legs on staging passed in claude.ai, ChatGPT desktop and VS Code Copilot (last bullet).

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "widgentic": {
+      "type": "http",
+      "url": "https://mcp.widgentic.dev/mcp"
+    }
+  }
+}

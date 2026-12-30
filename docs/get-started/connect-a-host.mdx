@@ -22,9 +22,27 @@ https://mcp.widgentic.dev/mcp/public
 
 See [keys and scopes](/get-started/keys-and-scopes).
 
+In Claude you can also [add widgentic as a plugin](#claude-plugin) and type no address at all.
+
 <Warning>
 A key in a URL is still a secret: anyone who can read the connector settings can use your catalog with it. Create one key per host so you can revoke them individually — or sign in instead, and no key leaves widgentic.dev.
 </Warning>
+
+## Claude plugin
+
+widgentic's repository is a Claude plugin marketplace with one plugin: the hosted connector above, and nothing else. It installs no program, script or skill, and it holds no key.
+
+In claude.ai or the Claude desktop app:
+
+1. Open **Plugins** (**Customize → Plugins** in some versions), choose **Add → Add marketplace** and enter `widgentic/widgentic`.
+2. Add **Widgentic** from the list.
+3. On the plugin's page, connect **widgentic** under **Connectors**. widgentic.dev opens for you to sign in and choose the key, or to continue without an account and get the built-in widgets.
+
+On a Team or Enterprise plan, an Owner adds the connector for the organization first; members then connect with their own account.
+
+Claude then lists two entries: the plugin, and the connector it added to your account. Keep both, because the plugin works through the connector. If you had already added widgentic as a custom connector with the same address, the plugin uses that one: its page shows it as connected, and there is nothing more to do.
+
+For Claude Code, see [below](#claude-code).
 
 ## claude.ai
 
@@ -111,7 +129,15 @@ Copilot shows seven tools in its tool selector: `execute_action` and `preview_wi
 
 ## Claude Code
 
-Claude Code shows tool results as text and does not mount MCP Apps UI. Register the sample stdio server from a checkout of the repository:
+Claude Code shows tool results as text and does not mount MCP Apps UI. Install the [plugin](#claude-plugin) to connect it to the hosted server:
+
+```text
+/plugin install widgentic --marketplace widgentic/widgentic
+```
+
+Then run `/mcp`, choose **widgentic** and authenticate: widgentic.dev opens for you to sign in and choose the key. New tools arrive with the server. The plugin's own files change rarely, and Claude Code picks up a new version when you run `claude plugin update widgentic@widgentic`, or by itself if you turn on auto-update for the marketplace in `/plugin`.
+
+To run the sample stdio server from a checkout of the repository instead:
 
 ```bash
 claude mcp add widgentic -- npx tsx /path/to/widgentic/examples/mcp-server/main.ts
