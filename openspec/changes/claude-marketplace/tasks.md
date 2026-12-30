@@ -9,7 +9,7 @@
 ## 2. The gate
 
 - [x] 2.1 `tools/claude-marketplace.test.ts`: every scenario that files can prove (D6), including the version table (D5). Confirm each check fails when its rule is broken: a second server, a query on the address, an extra file, an edit without a bump, a name in the docs that is not the plugin's.
-- [ ] 2.2 `claude plugin validate --strict` on the repository root and on the plugin folder; install from the branch in an isolated configuration; the connector reports that it needs authentication.
+- [x] 2.2 `claude plugin validate --strict` on the repository root and on the plugin folder; install from the branch in an isolated configuration; the connector reports that it needs authentication.
 
 ## 3. Docs
 

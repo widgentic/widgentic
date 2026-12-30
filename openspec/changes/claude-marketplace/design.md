@@ -17,7 +17,7 @@ See `proposal.md` for why. What shapes the approach:
 
 ### D1 — The marketplace is this repository
 
-`.claude-plugin/marketplace.json` sits at the root and the plugin in `plugins/widgentic/`. The repository is public, its name is what people type, and the two-repository rule holds. The clone is about 25 MB, once.
+`.claude-plugin/marketplace.json` sits at the root and the plugin in `plugins/widgentic/`. The repository is public, its name is what people type, and the two-repository rule holds. Claude Code's clone takes about 16 MB, once.
 
 Alternative: a small `widgentic/claude-plugins` repository. A lighter clone, but a third repository for five files, and docs, listing and plugin would stop moving in one commit.
 
