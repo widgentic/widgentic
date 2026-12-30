@@ -57,6 +57,7 @@ appears. Size: **S** one small change, **M** one change with spec deltas,
 | AUT-2 | Scope step-up when a signed-in host lacks `execute` | P3 | M | `mcp-oauth` scope cut |
 | AUT-3 | Sign-in for .NET hosts | P3 | M (investigate) | `mcp-oauth` scope cut |
 | AUT-4 | A per-principal key limit | P3 | S | `mcp-oauth` apply |
+| DIST-1 | A listing in Anthropic's directory | P2 | M | `claude-marketplace` scope cut |
 
 **Part 2 · Pairing with other technologies**
 
@@ -362,6 +363,15 @@ are reachable by direct URL.
 - **Direction.** `maxKeys` (optional, like `maxGrants`) counting unrevoked keys, refused with a structured code in all three writable adapters.
 - **Touches.** `widget-store`, `authoring-api`.
 - **Origin.** 2026-11-11, `mcp-oauth` apply: a consent scenario had assumed the limit existed.
+
+### Distribution
+
+#### DIST-1 · A listing in Anthropic's directory — P2, M
+
+- **Problem.** Adding widgentic to Claude still needs a repository name. Connectors and plugins in Anthropic's directory are found by search inside Claude.
+- **Direction.** Submit the hosted server as a connector and `plugins/widgentic` as a plugin bundle, both from the developer portal. The connector needs a `title` on every tool (all nine have none today), a privacy policy page, an icon and 3–5 screenshots at least 1000 px wide. The plugin needs `privacyPolicyUrl`, the only warning the validator gives today. `[USER]` The submission comes from a paid Claude plan and accepts Anthropic's directory terms.
+- **Touches.** `mcp-server` (tool titles, an mcp release, and the .NET host's pin), `claude-marketplace`; the privacy page belongs to the apps repository.
+- **Origin.** 2026-12-30, `claude-marketplace` design non-goals.
 
 ### Untriaged
 
