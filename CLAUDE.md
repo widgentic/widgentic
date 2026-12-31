@@ -55,8 +55,9 @@ dotnet/              Widgentic.Mcp (NuGet, BETA, render-only): the ./host bundle
 examples/mcp-server  stdio server with compiled-in widgets (`npm run mcp`); also the test-fixture package @widgentic-examples/mcp-server/widgets
 examples/designer    designer demo host (`npm run designer`; /standalone.html uses the published browser bundle)
 examples/docker      self-hosted deployment: authoring app (which also signs hosts in) + MCP endpoint (/mcp protected, /mcp/public open) over one SQLite volume (docker compose)
+plugins/widgentic/   the Claude plugin: the hosted connector and nothing else (a closed file list); .claude-plugin/marketplace.json at the root lists it, so people add `widgentic/widgentic`
 examples/shared      wiring the example hosts import (designer mount discipline, authoring client, preview-theme merge)
-tools/               boundaries.test.ts, exports.test.ts (snapshots of all 21 entries), pack-check.mjs, docs-generate.ts,
+tools/               claude-marketplace.test.ts (any plugin edit needs a higher version), boundaries.test.ts, exports.test.ts (snapshots of all 21 entries), pack-check.mjs, docs-generate.ts,
                      conformance-generate.ts (the host corpus + the .NET sample's seed, from examples/docker/seed), verify-host-pin.mjs (NuGet release gate)
 openspec/            specs/ (current behavior per capability), changes/ (active), changes/archive/ (full history)
 ```
@@ -178,7 +179,7 @@ pack:check`, `openspec validate` — all green; plus `dotnet test` when `dotnet/
 - Server assembly lives behind `@widgentic/mcp/sdk`; store and secrets are
   subpaths of `@widgentic/mcp`.
 - Exactly two repositories: this public one holds every package, every
-  language host (`dotnet/`) and the examples; the private `widgentic/apps`
+  language host (`dotnet/`), the Claude plugin and the examples; the private `widgentic/apps`
   holds our deployments. Never a repository per package or per language.
 - Other languages EMBED the `./host` bundle; they never port the engine. Behavior
   a host needs is specified in `mcp-server`, released in `@widgentic/mcp`, and
