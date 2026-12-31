@@ -201,7 +201,7 @@ The examples in this repository SHALL import widgentic only through the publishe
 - **THEN** the workspace typecheck SHALL fail until every example is updated in the same change
 
 ### Requirement: Capabilities map to packages
-Each capability specification SHALL name the distribution unit it ships in, and SHALL name exactly one: `widget-contract`, `data-adapters`, `widget-mapper`, `widget-catalog`, `widget-theming`, `template-widgets`, `widget-actions` and `reactive-rendering` to `@widgentic/core`; `widget-designer` to `@widgentic/designer`; `designer-webmcp` to `@widgentic/webmcp`; `mcp-widget-output`, `mcp-server`, `widget-store`, `widget-secrets`, `authoring-api` and `mcp-authorization` to `@widgentic/mcp`; `dotnet-host` to `Widgentic.Mcp` (NuGet); `widgentic-app` to the private apps. A capability MAY instead map to no published package — `package-distribution`, `docs-site` and `self-host-example` do — in which case it ships by being committed, deployed or built from this repository rather than published, and a change confined to it SHALL NOT cause a package release. A requirement that changes observable behavior SHALL ship in the distribution unit its capability names; when a capability that maps to no package needs a package change to work, that change SHALL be made as a requirement of the capability that owns it, released there, and consumed.
+Each capability specification SHALL name the distribution unit it ships in, and SHALL name exactly one: `widget-contract`, `data-adapters`, `widget-mapper`, `widget-catalog`, `widget-theming`, `template-widgets`, `widget-actions` and `reactive-rendering` to `@widgentic/core`; `widget-designer` to `@widgentic/designer`; `designer-webmcp` to `@widgentic/webmcp`; `mcp-widget-output`, `mcp-server`, `widget-store`, `widget-secrets`, `authoring-api` and `mcp-authorization` to `@widgentic/mcp`; `dotnet-host` to `Widgentic.Mcp` (NuGet); `widgentic-app` to the private apps. A capability MAY instead map to no published package — `package-distribution`, `docs-site`, `self-host-example` and `claude-marketplace` do — in which case it ships by being committed, deployed or built from this repository rather than published, and a change confined to it SHALL NOT cause a package release. A requirement that changes observable behavior SHALL ship in the distribution unit its capability names; when a capability that maps to no package needs a package change to work, that change SHALL be made as a requirement of the capability that owns it, released there, and consumed.
 
 #### Scenario: A store requirement ships in mcp
 - **WHEN** a `widget-store` requirement changes
@@ -226,3 +226,7 @@ Each capability specification SHALL name the distribution unit it ships in, and 
 #### Scenario: An authorization requirement ships in mcp
 - **WHEN** an `mcp-authorization` requirement changes
 - **THEN** the change SHALL be released in `@widgentic/mcp`, and no other package SHALL need a release for it
+
+#### Scenario: A marketplace change releases nothing
+- **WHEN** a change touches only the Claude marketplace and its plugin
+- **THEN** no changeset SHALL be required and no npm or NuGet package version SHALL move

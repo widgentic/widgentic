@@ -22,6 +22,6 @@
 
 - [x] 4.1 Gates: typecheck, `npm test`, build, `pack:check`, `openspec validate --strict claude-marketplace`. No changeset.
 - [x] 4.2 `[USER]` Before the merge: in claude.ai, **Plugins > Add > Upload plugin** with the zip of the plugin folder; connect it and render a widget. Note whether an existing custom connector for the same address shows twice.
-- [ ] 4.3 PR to `staging`; then promote `staging` to `main`.
-- [ ] 4.4 `[USER]` After the promotion: **Add > Add marketplace** with `widgentic/widgentic`, add the plugin, connect by signing in, render a widget; once more signed out of widgentic.dev, continuing without an account.
-- [ ] 4.5 Record the results in `TESTING.md`, correct the docs if 4.2 or 4.4 showed something else, then archive.
+- [x] 4.3 PR to `staging`; then promote `staging` to `main`.
+- [x] 4.4 `[USER]` After the promotion: **Add > Add marketplace** with `widgentic/widgentic`, add the plugin, connect by signing in, render a widget; once more signed out of widgentic.dev, continuing without an account.
+- [x] 4.5 Record the results in `TESTING.md`, correct the docs if 4.2 or 4.4 showed something else, then archive.
